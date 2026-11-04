@@ -642,7 +642,7 @@ export function SquadBuilderApp() {
                 <p className="mt-1.5 text-ink-2">
                   {clarification.reason === 'out-of-domain'
                     ? 'O SquadBuilder dimensiona squads de engenharia de software. Se o seu projeto tem um componente digital (app, site, sistema), descreva essa parte abaixo.'
-                    : 'Ainda não dá pra montar um squad com confiança sobre isso — sem detalhe, o número seria só um chute. Responde no texto acima e tenta de novo:'}
+                    : 'Ainda não dá pra montar um squad com confiança sobre isso — sem detalhe, o número seria só um chute. Responda no texto acima e tente de novo:'}
                 </p>
                 <ul className="mt-2 list-disc pl-5 text-ink-2">
                   {clarification.questions.map((question, index) => (

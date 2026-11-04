@@ -92,7 +92,7 @@ async function callGemini<T>(fn: () => Promise<T>): Promise<T> {
       if (error instanceof Error && error.message === 'TIMEOUT') {
         // Sem retry automático aqui: já esperou o limite inteiro, dobrar a espera é pior UX
         // que devolver o controle e deixar o usuário decidir se tenta de novo.
-        throw new Error(`A IA demorou mais de ${REQUEST_TIMEOUT_MS / 1000}s pra responder. Tenta de novo.`)
+        throw new Error(`A IA demorou mais de ${REQUEST_TIMEOUT_MS / 1000}s pra responder. Tente de novo.`)
       }
       const parsed = parseGeminiError(error)
       const canRetry = parsed?.status ? RETRYABLE_STATUSES.has(parsed.status) : false
@@ -180,12 +180,12 @@ export interface ScopeClarificationNeeded {
 /** Faz o parse do JSON da resposta e transforma falhas de formato num erro claro pra UI. */
 function parseJsonResponse(text: string | undefined, context: string): unknown {
   if (!text?.trim()) {
-    throw new Error(`A IA devolveu uma resposta vazia ao ${context}. Tenta de novo.`)
+    throw new Error(`A IA devolveu uma resposta vazia ao ${context}. Tente de novo.`)
   }
   try {
     return JSON.parse(text)
   } catch {
-    throw new Error(`A IA devolveu uma resposta em formato inválido ao ${context}. Tenta de novo.`)
+    throw new Error(`A IA devolveu uma resposta em formato inválido ao ${context}. Tente de novo.`)
   }
 }
 
@@ -378,7 +378,7 @@ Responda respeitando estritamente o schema JSON fornecido.`
   const parsed = PROPOSED_SQUAD_CHANGE_SCHEMA.safeParse(raw)
   if (!parsed.success) {
     console.error('[extractProposedSquad] resposta fora do schema esperado:', parsed.error.flatten())
-    throw new Error('A IA devolveu uma proposta de squad em formato inválido. Tenta reformular o pedido.')
+    throw new Error('A IA devolveu uma proposta de squad em formato inválido. Tente reformular o pedido.')
   }
   return parsed.data as ProposedSquadChange
 }
@@ -443,7 +443,7 @@ Responda em português do Brasil, respeitando estritamente o schema JSON forneci
     const parsed = NARRATION_RESULT_SCHEMA.safeParse(raw)
     if (!parsed.success) {
       console.error(`[narrateScenario] resposta fora do schema esperado ao ${context}:`, parsed.error.flatten())
-      throw new Error(`A IA devolveu uma resposta em formato inesperado ao ${context}. Tenta de novo.`)
+      throw new Error(`A IA devolveu uma resposta em formato inesperado ao ${context}. Tente de novo.`)
     }
     return parsed.data
   }

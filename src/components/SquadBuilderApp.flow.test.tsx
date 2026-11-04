@@ -91,7 +91,7 @@ describe('SquadBuilderApp — fluxo completo (descrever -> squad -> negociar)', 
       if (path.includes('/api/analyze')) return new Response(JSON.stringify({ scopeAnalysis }), { status: 200 })
       if (path.includes('/api/recompute')) return new Response(JSON.stringify({ scenario: initialScenario }), { status: 200 })
       if (path.includes('/api/negotiate')) {
-        return new Response(JSON.stringify({ error: 'A IA demorou mais de 30s pra responder. Tenta de novo.' }), {
+        return new Response(JSON.stringify({ error: 'A IA demorou mais de 30s pra responder. Tente de novo.' }), {
           status: 500,
         })
       }
