@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { AlertCircle } from 'lucide-react'
-import { BrandMark } from '@/components/BrandMark'
+import { BrandMark } from '@/components/ui/BrandMark'
 import { PrimaryButton } from '@/components/ui/primitives'
 
 /**

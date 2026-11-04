@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
 import { ProjectInput } from '@/types'
-import { extractProposedSquad, narrateScenario } from '@/lib/gemini'
-import { computeScenario } from '@/lib/calculator'
-import { InvalidRequestError, NegotiateRequestSchema, parseJsonBody, validateBody } from '@/lib/apiValidation'
-import { enforceRateLimit, RateLimitError } from '@/lib/rateLimiter'
+import { extractProposedSquad, narrateScenario } from '@/lib/server/gemini'
+import { computeScenario } from '@/lib/engine/calculator'
+import { InvalidRequestError, NegotiateRequestSchema, parseJsonBody, validateBody } from '@/lib/server/apiValidation'
+import { enforceRateLimit, RateLimitError } from '@/lib/server/rateLimiter'
 
 export async function POST(request: Request) {
   try {

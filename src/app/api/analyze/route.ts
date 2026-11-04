@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
-import { analyzeScope } from '@/lib/gemini'
-import { AnalyzeRequestSchema, InvalidRequestError, parseJsonBody, validateBody } from '@/lib/apiValidation'
-import { enforceRateLimit, RateLimitError } from '@/lib/rateLimiter'
+import { analyzeScope } from '@/lib/server/gemini'
+import { AnalyzeRequestSchema, InvalidRequestError, parseJsonBody, validateBody } from '@/lib/server/apiValidation'
+import { enforceRateLimit, RateLimitError } from '@/lib/server/rateLimiter'
 
 /**
  * Só a leitura de escopo (1ª das 3 chamadas do fluxo). O squad/custo/prazo/risco + narração

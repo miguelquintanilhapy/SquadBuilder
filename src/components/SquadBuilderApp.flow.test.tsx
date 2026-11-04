@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { SquadBuilderApp } from './SquadBuilderApp'
-import { baseScenario, baseScope } from '@/lib/testFixtures'
+import { baseScenario, baseScope } from '@/lib/fixtures/testFixtures'
 
 /**
  * Teste de fluxo ponta a ponta (dentro do que o stack atual permite: sem Playwright/navegador

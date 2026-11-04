@@ -99,14 +99,14 @@ ProjectInput (chips + texto livre)
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `gemini.ts` | Único ponto de contato com a API do Gemini |
-| `squadPlanner.ts` | Sugere a composição inicial do squad |
-| `calculator.ts` | Calcula custo mensal, prazo e monta o `Scenario` |
-| `riskEngine.ts` | Índice de risco (0 a 100) e seus fatores |
-| `allocationCurve.ts` | Curva de alocação mensal por papel |
-| `narrativeGuard.ts` | Detecta contradição entre o texto da LLM e o squad real |
-| `negotiationImpact.ts` | Descreve o trade-off entre duas versões do cenário |
-| `rates.ts` | Custos de referência por papel e senioridade, multiplicador CLT |
+| `server/gemini.ts` | Único ponto de contato com a API do Gemini |
+| `engine/squadPlanner.ts` | Sugere a composição inicial do squad |
+| `engine/calculator.ts` | Calcula custo mensal, prazo e monta o `Scenario` |
+| `engine/riskEngine.ts` | Índice de risco (0 a 100) e seus fatores |
+| `engine/allocationCurve.ts` | Curva de alocação mensal por papel |
+| `engine/narrativeGuard.ts` | Detecta contradição entre o texto da LLM e o squad real |
+| `engine/negotiationImpact.ts` | Descreve o trade-off entre duas versões do cenário |
+| `engine/rates.ts` | Custos de referência por papel e senioridade, multiplicador CLT |
 
 ### Modelo de dados
 
@@ -124,9 +124,23 @@ src/
 │   ├── api/analyze/       # extração de escopo (LLM)
 │   ├── api/recompute/     # recálculo determinístico + narração
 │   └── api/negotiate/     # negociação em linguagem natural
-├── components/            # UI, um componente por seção do dashboard
-├── lib/                   # motor determinístico + integração com o Gemini
+├── components/
+│   ├── input/             # escopo, leitura do projeto e restrições
+│   ├── dashboard/         # KPIs, curva de alocação, composição e risco
+│   ├── negotiation/       # chat, impacto do ajuste e versões
+│   ├── hero/              # preview e shader da home
+│   ├── ui/                # primitivos e componentes compartilhados
+│   └── SquadBuilderApp.tsx
+├── hooks/                 # hooks de viewport
+├── lib/
+│   ├── engine/            # motor determinístico (squad, custo, prazo, risco)
+│   ├── server/            # Gemini, validação de API e rate limit
+│   └── fixtures/          # cenários de mock, preview e testes
 └── types/                 # modelo de dados central
+
+docs/
+├── design/                # diretrizes e revisões de UI
+└── screenshots/
 ```
 
 ## Tecnologias
@@ -185,7 +199,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 
 ### Modo de preview, sem gastar cota da API
 
-Fora de produção, a home aceita `?mock=<nome>` na URL para carregar um cenário fixo, rodando o motor determinístico de verdade sem chamar o Gemini. Os cenários ficam em `src/lib/mockFixtures.ts`. O botão "Preview" carrega um cenário de `src/lib/previewFixtures.ts`.
+Fora de produção, a home aceita `?mock=<nome>` na URL para carregar um cenário fixo, rodando o motor determinístico de verdade sem chamar o Gemini. Os cenários ficam em `src/lib/fixtures/mockFixtures.ts`. O botão "Preview" carrega um cenário de `src/lib/fixtures/previewFixtures.ts`.
 
 ## Autor
 

@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
-import { narrateScenario } from '@/lib/gemini'
-import { suggestInitialSquad } from '@/lib/squadPlanner'
-import { computeScenario } from '@/lib/calculator'
-import { InvalidRequestError, parseJsonBody, RecomputeRequestSchema, validateBody } from '@/lib/apiValidation'
-import { enforceRateLimit, RateLimitError } from '@/lib/rateLimiter'
+import { narrateScenario } from '@/lib/server/gemini'
+import { suggestInitialSquad } from '@/lib/engine/squadPlanner'
+import { computeScenario } from '@/lib/engine/calculator'
+import { InvalidRequestError, parseJsonBody, RecomputeRequestSchema, validateBody } from '@/lib/server/apiValidation'
+import { enforceRateLimit, RateLimitError } from '@/lib/server/rateLimiter'
 
 /**
  * Recalcula custo/prazo/risco a partir de uma leitura de escopo já editada pelo usuário (chips
